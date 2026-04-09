@@ -2,6 +2,8 @@
 
 **Know what you're signing before you sign it.**
 
+**[Try it live](https://tx-viz-web.vercel.app/)**
+
 txViz is an open-source TypeScript library and web tool that decodes and verifies raw blockchain transactions. Paste the raw bytes your wallet is asking you to sign, and txViz shows you exactly what the transaction does — in plain English.
 
 ## The Problem
@@ -120,7 +122,9 @@ const result = await verify({
 
 ## Web UI
 
-txViz includes a web interface for non-programmatic use.
+**[https://tx-viz-web.vercel.app](https://tx-viz-web.vercel.app/)**
+
+Or run locally:
 
 ```bash
 cd packages/web
