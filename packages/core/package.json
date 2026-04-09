@@ -1,0 +1,27 @@
+{
+  "name": "@txviz/core",
+  "version": "0.1.0",
+  "description": "Chain-agnostic transaction verification and visualization core — types, pipeline, and security utilities",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": ["blockchain", "transaction", "verify", "decode", "visualization", "security", "ethereum", "bitcoin", "solana"],
+  "license": "MIT",
+  "sideEffects": false
+}

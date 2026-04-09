@@ -1,0 +1,30 @@
+{
+  "name": "@txviz/solana",
+  "version": "0.1.0",
+  "description": "Solana transaction verification plugin for txViz — decodes raw Solana messages and instructions",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch"
+  },
+  "peerDependencies": {
+    "@txviz/core": "^0.1.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": ["solana", "transaction", "verify", "decode", "message", "instruction", "spl-token"],
+  "license": "MIT",
+  "sideEffects": false
+}

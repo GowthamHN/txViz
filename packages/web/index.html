@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>txViz — Transaction Verifier</title>
+  <link rel="stylesheet" href="/src/styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>txViz</h1>
+      <p class="subtitle">Verify what you're signing before you sign it</p>
+    </header>
+
+    <main>
+      <!-- Chain selector tabs -->
+      <div id="chain-tabs" class="chain-tabs">
+        <button class="chain-tab active" data-chain="ethereum">Ethereum</button>
+        <button class="chain-tab" data-chain="bitcoin">Bitcoin</button>
+        <button class="chain-tab" data-chain="solana">Solana</button>
+      </div>
+
+      <!-- Input section -->
+      <section class="input-section">
+        <div class="form-group">
+          <div class="label-row">
+            <label for="tx-json">Transaction (JSON, RLP Hex, or Raw Serialized Bytes)</label>
+            <button id="load-example" class="btn-link">Load Example</button>
+          </div>
+          <textarea
+            id="tx-json"
+            placeholder='Paste transaction JSON, raw hex, RLP-encoded hex, PSBT (hex or base64)...'
+            rows="14"
+            spellcheck="false"
+          ></textarea>
+          <div id="input-mode-indicator" class="input-mode-indicator"></div>
+        </div>
+
+        <div id="hash-group" class="form-group">
+          <label for="expected-hash">Expected Hash (the hash you're asked to sign)</label>
+          <input
+            id="expected-hash"
+            type="text"
+            placeholder="0x..."
+            spellcheck="false"
+          />
+        </div>
+
+        <!-- Solana info (shown when hash field is hidden) -->
+        <div id="solana-info" class="solana-hint hidden">
+          <span>&#x26a1;</span>
+          Solana signs the raw message bytes directly — no separate hash.
+          Paste the message bytes above to decode and see exactly what you're signing.
+        </div>
+
+        <!-- UTXO fetch panel (Bitcoin only, shown when needed) -->
+        <div id="utxo-panel" class="utxo-panel hidden">
+          <div class="utxo-header">
+            <span class="utxo-icon">&#x1f50d;</span>
+            <span>Bitcoin SegWit transactions require UTXO data to verify the sighash.</span>
+          </div>
+          <button id="fetch-utxo-btn" class="btn-secondary btn-fetch">Fetch UTXO from mempool.space</button>
+          <div id="utxo-status" class="utxo-status"></div>
+        </div>
+
+        <div class="button-row">
+          <button id="verify-btn" class="btn-primary">Verify Transaction</button>
+          <button id="clear-btn" class="btn-secondary">Clear</button>
+        </div>
+      </section>
+
+      <!-- Result section -->
+      <section id="result-section" class="result-section hidden">
+      </section>
+
+      <!-- Error section -->
+      <section id="error-section" class="error-section hidden">
+      </section>
+    </main>
+
+    <footer>
+      <p>txViz is open source. Never enter private keys. This tool only verifies — it never signs.</p>
+    </footer>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

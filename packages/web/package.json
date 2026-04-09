@@ -1,0 +1,21 @@
+{
+  "name": "@txviz/web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Web UI for txViz transaction verification",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@txviz/core": "0.1.0",
+    "@txviz/ethereum": "0.1.0",
+    "@txviz/bitcoin": "0.1.0",
+    "@txviz/solana": "0.1.0"
+  },
+  "devDependencies": {
+    "vite": "^6.3.1"
+  }
+}
